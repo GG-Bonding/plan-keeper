@@ -20,6 +20,18 @@ Use one canonical `.ai/plans/<task-id>.md` in the designated main Git working tr
 - When the new path or interaction needs a visual, use a focused Mermaid flowchart for branches or a sequence diagram for calls. Show relevant failure and retained paths. Keep module-specific diagrams, code, and results in linked records when they need separate review.
 - List concrete checks with observable expectations. Record actual results separately. Include risks only when the trigger, impact, and handling can be stated. Keep prior decisions, approvals, and execution evidence when resuming an existing plan.
 
+## Follow the project's implementation conventions
+
+- Read applicable AGENTS.md, PROJECT.md, and directly relevant code and tests in each repository. Reuse its APIs, error handling, configuration, and dependency patterns. Record only conventions that affect this change.
+- Match the existing logger, event naming, levels, structured fields, and request or trace propagation. Reuse useful log points and add diagnostics where a new branch or failure would otherwise be hard to locate. Keep sensitive values out of logs.
+- Keep cohesive logic together. Extract a function when it removes meaningful duplication or gives a substantial operation a clear responsibility. Avoid one-use wrappers and splitting a short flow across helpers just to shorten functions.
+
+## Validate realistic interactions when needed
+
+- Start with the narrow existing checks. When correctness depends on a database, cache, queue, service interaction, or failure mode that mocks do not cover, use Docker or Compose to exercise that behavior. Reuse the project's container setup and representative dependency versions.
+- Run through the normal application entry point with isolated test data and task-owned containers, networks, and volumes. Check readiness before requests, assert the expected result, and cover relevant failures such as timeout, restart, or duplicate delivery. Use test endpoints and credentials for external integrations.
+- Record the setup command, versions, scenario, observed result, and limits of the simulation in the plan. Clean up only resources created for this task, following applicable approval rules. If containers cannot run, record the reason and remaining verification gap. Add a container file only when the scenario needs it; link to it instead of duplicating its contents in the plan.
+
 ## Backfill a plan for implemented work
 
 - Find or create the canonical plan with the same workflow. Record the branch and HEAD inspected, then use relevant code, commits, diffs, and available test evidence to reconstruct what has landed. Separate implemented behavior, verified results, and remaining work. Mark missing evidence as unknown and label any checks run now as new verification.

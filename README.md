@@ -25,6 +25,8 @@ The [UTF-8 Markdown template](assets/implementation-plan.md) opens with a review
 
 Create the main plan first. Add project or module records only for details that need separate review. After development and testing, use the [release runbook](assets/release-runbook.md) when preparing a release, and add [commented YAML](assets/release-config.example.yaml) only for changed configuration. Keep each file focused on decisions, checks, and actions for its stage.
 
+Implementation follows each project's conventions and logging style, keeps cohesive logic together, and uses Docker or Compose when realistic dependency or failure testing is needed.
+
 ## Quickstart
 
 You need Git and Python 3.7 or later. The helper uses the Python standard library.
