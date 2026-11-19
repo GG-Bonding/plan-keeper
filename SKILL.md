@@ -36,8 +36,10 @@ Keep one canonical `.ai/plans/<task-id>.md` per task in a designated main Git wo
 
 ## Verify the changed behavior
 
-- Start with narrow existing checks. Use Docker or Compose when dependency interactions or relevant failures need more realistic verification. Reuse project setup and representative versions; exercise the normal entry point with isolated test data and test endpoints.
-- Check readiness, assert expected results, and cover relevant failures. Record commands, versions, scenarios, outcomes, and simulation limits. If containers cannot run, record the reason and verification gap. Add container files only when needed and clean up only task-created resources under applicable permission rules.
+- For each task, derive relevant normal, boundary, and failure cases from the changed behavior and record each case's expected result and verification method. Consider empty or invalid input, limits, cancellation, retries, ordering, partial failure, and compatibility only where affected; confirm uncertain expectations from code or requirements.
+- Start with narrow existing checks. Prefer unit tests for deterministic logic, Docker or Compose for real protocols, startup, dependency failure and recovery, and target-environment checks for actual configuration, permissions, and networking. Use race or concurrency checks when shared state changes. Choose the smallest method that demonstrates the behavior.
+- For container checks, reuse project setup and representative versions; exercise the normal entry point with isolated test data and test endpoints.
+- Check readiness, assert expected results, and cover relevant failures. Record commands, versions, scenarios, outcomes, and simulation limits. For any unverified case, record the reason and remaining impact; distinguish simulated results from target-environment evidence. Add container files only when needed and clean up only task-created resources under applicable permission rules.
 
 ## Prepare release files when needed
 
