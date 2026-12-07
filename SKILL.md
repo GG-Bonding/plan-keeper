@@ -16,8 +16,9 @@ Keep one canonical `.ai/plans/<task-id>.md` per task in a designated main Git wo
 ## Write only what the task needs
 
 - Use the [plan template](assets/implementation-plan.md) in UTF-8 Markdown and the user's language. State the goal, current behavior with code or test evidence, changes grouped by file or module, and checks with observable expectations. Mark assumptions.
-- Put short proposed code snippets under the changes they explain. Add Mermaid flowcharts for branches or sequence diagrams for interactions only when they clarify the design. Record material trade-offs and specific risks.
+- For each core behavior change, include a short before/after diff or code example under its real file and symbol. Show the decisive branch, mapping, call, or contract; omit unchanged boilerplate. Distinguish proposed code from implemented code. If source is unavailable, state the missing evidence instead of inventing snippets. Add Mermaid flowcharts for branches or sequence diagrams for interactions only when they clarify the design. Record material trade-offs and specific risks.
 - Remove empty sections, placeholders, generic advice, and repeated facts from every generated file. Link to details maintained elsewhere. Keep approvals, evidence, and blockers; a blocker should identify the missing fact, affected step, and who can resolve it if known.
+- Keep the body as the current effective design, updating its change descriptions and examples in place. Keep superseded approvals and material decisions as brief revision records with references; avoid accumulating full v1/v2 histories, chat narration, and intermediate test reports. Reconcile stale progress statements with the latest known state. Give an unapproved follow-up a clearly separate pending scope and status so it cannot appear covered by a completed task.
 - Preserve the canonical path and prior decision history. When backfilling implemented code, separate implemented behavior, verified evidence, and remaining work. Cite historical approvals and test results only when supported. Record-only backfills need no retroactive approval.
 
 ## Approve and track implementation
@@ -25,7 +26,7 @@ Keep one canonical `.ai/plans/<task-id>.md` per task in a designated main Git wo
 - Present the plan path and revision for explicit user approval before implementation. Record approval with its revision and a chat reference or dated summary. Existing authorization in the conversation counts when it clearly covers that revision and scope. Keep `DRAFT` while waiting; read-only investigation may continue.
 - A material change in scope, approach, or risk increments the revision and sets `REPLANNING`. Obtain approval for the revision before implementing the changed work. Preserve prior approvals. Repository and action-specific permission requirements still apply.
 - Set `APPROVED`, then `IN_PROGRESS` as work starts. Update meaningful progress, decisions, affected files, and next action. Use `BLOCKED` for a blocker and `VERIFYING` during checks. Progress-only updates keep the revision.
-- Record observed results, skipped checks and reasons, and relevant commits or PRs. Set `COMPLETED` when the approved delivery scope is met, including release evidence if release is in scope. Keep the plan for follow-ups.
+- Record final verification once per affected scope, linking detailed reports when available. Include the decisive scenarios, outcome, gaps, and delivery references; retain an earlier failure only if it explains a remaining blocker or design decision. Set `COMPLETED` when the approved delivery scope is met, including release evidence if release is in scope. Keep the plan for follow-ups.
 
 ## Work within each project
 
